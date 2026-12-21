@@ -30,23 +30,49 @@ function run(){
  if(x.power&&x.incident==="false")note+=" Đây là ca ép báo nhầm.";
  el("detail").textContent=note;
 }
-let lượt=0, movement;
+let lượt=0, movement=0;
 function play(){
- const id=++lượt;
- const back=el("dir").value==="back";
- const person=el("person");
- movement?.cancel();
- run();
- const title=el("run-label");
- title.textContent="Lượt "+id+" · Đang tới góc…";
- const finish=()=>{if(id===lượt)title.textContent="Lượt "+id+" · Đã tới góc";};
- if(matchMedia("(prefers-reduced-motion: reduce)").matches||!person.animate){finish();return;}
- const path=back?[{transform:"translate(126px,-117px)"},{transform:"translate(0px,-117px)",offset:.55},{transform:"translate(0px,0px)"}]:[{transform:"translate(-289px,0px)"},{transform:"translate(0px,0px)"}];
- movement=person.animate(path,{duration:900,easing:"ease-in-out"});
- movement.onfinish=finish;
+ cancelAnimationFrame(movement);
+ const id=++lượt, x={incident:el("incident").value};
+ for(const i of nums)x[i]=Number(el(i).value);
+ for(const i of checks)x[i]=el(i).checked;
+ const back=el("dir").value==="back", reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+ const travel=x.distance/x.speed, approach=1900, pause=x.pause?2600:0, exit=1600, total=approach+pause+exit;
+ const route=el("walk-path"), length=route.getTotalLength(), bend=back?(length-327)/length:327/length;
+ const stage=el("play-stage"), time=el("play-time"), bar=el("play-progress");
+ el("diagram").focus({preventScroll:true});
+ el("diagram").scrollIntoView({block:"start",behavior:reduced?"instant":"smooth"});
+ let start,last="";
+ function frame(now){
+  start??=now;
+  const e=Math.min(total,now-start), a=Math.min(1,e/approach), arrived=e>=approach+pause;
+  let t, p, label;
+  if(e<approach*.75){t=a*travel;p=a*bend;label="Tiến tới góc";}
+  else if(e<approach*.75+pause){t=.75*travel+(e-approach*.75)/pause*x.pause;p=.75*bend;label="Dừng trước góc";}
+  else if(!arrived){const q=(e-pause)/approach;t=q*travel+x.pause;p=q*bend;label="Đi tiếp tới góc";}
+  else{const q=(e-approach-pause)/exit;t=travel+x.pause+q*2;p=bend+q*(1-bend);label=q===1?"Kết thúc lượt "+id:"Qua góc";}
+  const model=LoiSang.simulate({...x,pause:t-travel,incident:arrived?x.incident:"none"});
+  if(arrived&&last!=="Qua góc"&&!last.startsWith("Kết thúc"))run();
+  if(label!==last){stage.textContent=label;last=label;}
+  if(!reduced||label!==time.dataset.stage||e===total){
+   const point=route.getPointAtLength(length*(back?1-p:p));
+   el("person").setAttribute("cx",point.x);el("person").setAttribute("cy",point.y);
+  }
+  time.dataset.stage=label;
+  time.textContent=format.format(t)+" giây giả lập · "+(model.cue?"Đèn chỉ vùng cảnh báo":model.boost?"Tăng sáng":model.base?"Sáng nền":"Góc tối");
+  bar.value=e/total;
+  el("beam").setAttribute("opacity",model.cue?".7":model.boost?".55":model.base?".22":".035");
+  el("beam").setAttribute("stroke",model.cue?"#f1a754":"#eab778");
+  el("corner-light").style.opacity=model.cue?"1":model.boost?".82":model.base?".3":"0";
+  if(e<total)movement=requestAnimationFrame(frame);
+  else el("run-label").textContent="Lượt "+id+" · Đã hoàn tất";
+ }
+ el("run-label").textContent="Lượt "+id+" · Đang chạy";
+ for(const key of ["light","bell","message"])el(key).textContent="Chờ tới góc";
+ frame(performance.now());
 }
 function setState(key){
- movement?.cancel();
+ cancelAnimationFrame(movement); el("play-stage").textContent="Sẵn sàng"; el("play-time").textContent="Chọn kịch bản và chạy."; el("play-progress").value=0; el("corner-light").style.opacity=0;
  el("run-label").textContent="Sẵn sàng chạy";
  const x={...defaults,...(presets[key]||{})};
  for(const k of ["dir","incident",...nums])el(k).value=String(x[k]);
@@ -59,3 +85,4 @@ el("controls").addEventListener("change",()=>document.querySelectorAll("[data-pr
 document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>setState(b.dataset.preset)));
 el("reset").addEventListener("click",()=>setState("normal"));
 setState("normal");
+el("replay").addEventListener("click",()=>el("controls").requestSubmit());
