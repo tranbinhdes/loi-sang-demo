@@ -1,0 +1,44 @@
+"use strict";
+const el=(id)=>document.getElementById(id);
+const checks=["power","internal","network","sensor","base","delivery"];
+const nums=["speed","distance","pause","delay"];
+const defaults={dir:"forward",speed:.75,distance:1.2,pause:0,delay:.5,incident:"none",power:true,internal:true,network:true,sensor:true,base:false,delivery:true};
+const presets={normal:{},wait:{pause:30},long:{pause:60},offline:{network:false,incident:"inside"},blackout:{power:false,incident:"inside"}};
+const format=new Intl.NumberFormat("vi-VN",{maximumFractionDigits:2});
+function run(){
+ const x={dir:el("dir").value,incident:el("incident").value};
+ for(const i of nums)x[i]=Number(el(i).value);
+ for(const i of checks)x[i]=el(i).checked;
+ const r=LoiSang.simulate(x);
+ el("light").textContent=r.boost?"Sáng kịp":r.base?"Đủ sáng nền":"Chưa đủ sáng";
+ el("bell").textContent=r.bell?"Chuông reo":"Không reo";
+ el("message").textContent=r.received?"Đã nhận (giả lập)":r.requested?"Gửi không tới":"Không gửi";
+ el("mode").textContent=!x.power?"Mất điện":!x.internal?"Mất liên lạc":!x.network?"Mất mạng":"Có điện · có mạng";
+ el("beam").setAttribute("opacity",r.cue?".7":r.lit?".55":".06");
+ el("beam").setAttribute("stroke",r.cue?"#f1a754":r.lit?"#eab778":"#d4dac8");
+ el("person").setAttribute("cx",x.dir==="back"?"397":"365");
+ el("person").setAttribute("cy",x.dir==="back"?"208":"241");
+ let note="Tới góc sau "+format.format(r.arrival)+" giây tính từ thời điểm nhận chuyển động giả định.";
+ if(!x.power)note="Mất điện: ba đèn và chuông không hoạt động.";
+ else if(!x.internal)note="Mất liên lạc: đèn có thể giữ sáng nền; tín hiệu radar không tới Đèn Góc.";
+ else if(!x.sensor&&!r.base)note="Cảm biến bỏ sót chuyển động; đèn không tăng sáng.";
+ else if(!r.lit&&r.arrival<x.delay)note+=" Đèn chưa kịp tăng sáng.";
+ else if(!r.lit)note+=" Đã hết thời gian giữ sáng 45 giây; sáng nền chưa đủ.";
+ if(r.bell&&!x.network)note+=" Chuông báo tại chỗ, tin nhắn không gửi qua mạng.";
+ if(x.power&&x.incident==="outside")note+=" Tình huống nằm ngoài vùng quét giả định.";
+ if(x.power&&x.incident==="miss")note+=" Đây là ca ép bỏ sót tín hiệu radar.";
+ if(x.power&&x.incident==="false")note+=" Đây là ca ép báo nhầm.";
+ el("detail").textContent=note;
+}
+function setState(key){
+ const x={...defaults,...(presets[key]||{})};
+ for(const k of ["dir","incident",...nums])el(k).value=String(x[k]);
+ for(const k of checks)el(k).checked=x[k];
+ document.querySelectorAll("[data-preset]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.preset===key)));
+ run();
+}
+el("controls").addEventListener("submit",e=>{e.preventDefault();run()});
+el("controls").addEventListener("change",()=>document.querySelectorAll("[data-preset]").forEach(b=>b.setAttribute("aria-pressed","false")));
+document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>setState(b.dataset.preset)));
+el("reset").addEventListener("click",()=>setState("normal"));
+setState("normal");
