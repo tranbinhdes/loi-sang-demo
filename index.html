@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Mô phỏng tương tác bộ đèn Lối Sáng tại một góc khuất trong nhà.">
-<title>Lối Sáng — Mô phỏng góc rẽ</title><link rel="stylesheet" href="./style.css"><script defer src="./model.js"></script><script defer src="./app.js"></script></head>
+<title>Lối Sáng — Mô phỏng góc rẽ</title><link rel="icon" href="./logo.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css"><script defer src="./model.js"></script><script defer src="./app.js"></script></head>
 <body><a class="skip" href="#play">Đến mô phỏng</a>
-<header class="bar wrap"><a class="logo" href="#top"><span aria-hidden="true">⌞</span> Lối Sáng</a><nav aria-label="Điều hướng"><a href="#play">Mô phỏng</a><a href="#criteria">Tiêu chí</a><a href="#report">Báo cáo</a></nav></header>
-<main id="top" class="wrap"><section class="intro"><div><p class="label">BẢN CHẠY THỬ · 01</p><h1>Góc rẽ<br><em>có sáng kịp?</em></h1></div><div class="intro-aside"><p>Thử một lượt đi ban đêm. Đổi tốc độ, dừng ở góc hoặc ngắt kết nối để xem đèn, chuông và tin nhắn phản ứng ra sao.</p><small>Mô phỏng theo giả định. Không kết nối thiết bị thật và không gửi tin nhắn thật.</small></div></section>
-<section class="workbench" id="play" aria-label="Bàn thử">
- <div class="display"><div class="panel-head"><span class="label">01 / LỐI ĐI</span><span id="mode" class="flag">Nguồn điện sẵn sàng</span></div>
+<header class="bar wrap"><a class="logo" href="#top"><img src="./logo.svg" alt="" width="32" height="32"> Lối Sáng</a><nav aria-label="Điều hướng"><a aria-current="page" href="#play">Mô phỏng</a><a href="#criteria">Tiêu chí</a><a href="./bao-cao.html">Báo cáo</a></nav></header>
+<main id="top" class="wrap"><section class="intro" id="solution"><div><p class="label">4N / GIẢI PHÁP</p><h1>Góc rẽ<br><em>có sáng kịp?</em></h1></div><div class="intro-aside"><p>Thử một lượt đi ban đêm. Đổi tốc độ, dừng ở góc hoặc ngắt kết nối để xem đèn, chuông và tin nhắn phản ứng ra sao.</p><small>Mô phỏng theo giả định. Không kết nối thiết bị thật và không gửi tin nhắn thật.</small></div></section>
+<nav class="steps" aria-label="Các bước chạy thử"><a href="#solution"><b>4N</b> Giải pháp</a><a href="#play"><b>5N</b> Kịch bản</a><a href="#criteria"><b>6N</b> Cách chấm</a><a href="./bao-cao.html#kiem-chung"><b>7N</b> Kiểm chứng</a></nav><section class="workbench" id="play" aria-label="Bàn thử">
+ <div class="display"><div class="panel-head"><span class="label">5N / LỐI ĐI THỬ</span><span id="mode" class="flag">Nguồn điện sẵn sàng</span></div>
  <svg id="plan" viewBox="0 0 600 344" role="img" aria-labelledby="plan-title">
- <title id="plan-title">Lối đi từ giường qua góc khuất tới cửa nhà vệ sinh</title>
+ <title id="plan-title">Lối đi từ giường qua góc khuất tới cửa nhà vệ sinh</title><link rel="icon" href="./logo.svg" type="image/svg+xml">
  <defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#26302f"/></pattern></defs>
  <rect width="600" height="344" fill="url(#grid)"/>
  <path d="M70 241H397V91H529" stroke="#293634" stroke-width="94" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
@@ -17,12 +17,12 @@
  <path d="M117 292H445V141H531" fill="none" stroke="#84968e" stroke-width="2"/>
  <circle class="fixture" cx="133" cy="265" r="8"/><circle class="fixture" cx="419" cy="216" r="8"/><circle class="fixture" cx="491" cy="117" r="8"/>
  <circle id="person" cx="76" cy="241" r="12" stroke="#faf7ed" stroke-width="3" fill="#436863"/>
- <g fill="#e9e6d9" font-family="system-ui,sans-serif" font-size="18"><text x="48" y="174">Giường</text><text x="292" y="167">Góc khuất</text><text x="453" y="46">Nhà vệ sinh</text></g>
+ <g fill="none" stroke="#9aaa9d" stroke-width="2"><rect x="45" y="106" width="64" height="40" rx="4"/><rect x="49" y="111" width="14" height="28" rx="3"/><path d="M68 109v33M358 184h22v-22"/></g><g fill="#e9e6d9" font-family="system-ui,sans-serif" font-size="18"><text x="48" y="174">Giường</text><text x="292" y="167">Góc khuất</text><text x="453" y="46">Nhà vệ sinh</text></g>
  </svg>
  <div class="status" id="results" aria-live="polite" aria-atomic="true">
  <div><span>01 · Đèn góc</span><strong id="light">Đang chờ</strong></div><div><span>02 · Chuông</span><strong id="bell">Đang chờ</strong></div><div><span>03 · Tin nhắn</span><strong id="message">Đang chờ</strong></div>
  </div><p id="detail" class="detail">Chọn một kịch bản hoặc tự chỉnh thông số.</p></div>
- <div class="controls"><div class="panel-head"><span class="label">02 / ĐIỀU KIỆN</span><button type="button" id="reset" class="plain">Đặt lại</button></div>
+ <div class="controls"><div class="panel-head"><span class="label">5N / ĐIỀU KIỆN</span><button type="button" id="reset" class="plain">Đặt lại</button></div>
  <div class="presets" aria-label="Kịch bản mẫu"><button data-preset="normal" type="button">Đi bình thường</button><button data-preset="wait" type="button">Dừng 30 giây</button><button data-preset="long" type="button">Dừng 60 giây</button><button data-preset="offline" type="button">Mất mạng</button><button data-preset="blackout" type="button">Mất điện</button></div>
  <form id="controls">
  <div class="fields">
@@ -36,15 +36,12 @@
  <button type="submit" class="run">Chạy mô phỏng <span aria-hidden="true">→</span></button></form>
  </div>
 </section>
-<section class="editorial" id="criteria"><div><p class="label">03 / CÁCH CHẤM</p><h2>Tiêu chí mô phỏng</h2></div><div class="ledger">
+<section class="editorial" id="criteria"><div><p class="label">6N / CÁCH CHẤM</p><h2>Tiêu chí mô phỏng</h2></div><div class="ledger">
  <p><b>Sáng kịp:</b> Góc phải được đánh dấu đủ sáng trước hoặc đúng lúc bước tới. Giữ tăng sáng <b>45 giây</b> tính từ khi đèn lên sáng.</p>
  <p><b>Khi người đi dừng:</b> Nếu hết 45 giây, kết quả phụ thuộc sáng nền. Mô hình này chưa tự tái kích khi người đi tiếp.</p>
  <p><b>Khi có cảnh báo:</b> Đèn và chuông cần điện, tín hiệu nội bộ và tín hiệu radar. Tin nhắn còn cần mạng và kênh giao hoạt động.</p>
  <p><b>Đo riêng trên mẫu:</b> Lux trước/sau góc, độ chói, % sáng kịp, đúng vùng cảnh báo, số ổ cắm, phút lắp và tổng chi phí 12 tháng.</p>
  </div></section>
-<section class="editorial" id="report"><div><p class="label">04 / BÁO CÁO</p><h2>Kết quả bản thử</h2></div><div class="ledger"><div class="counts"><div><strong>416/432</strong><span>ca đủ sáng ở góc khi dừng từ 0–30 giây, giả định nền thiếu</span></div><div><strong>1.680</strong><span>tổ hợp đã duyệt: 1.296 chiếu sáng và 384 cảnh báo</span></div></div>
- <p><b>Điểm còn yếu:</b> dừng 60 hoặc 120 giây vẫn tối nếu sáng nền thiếu và không kích thêm. Nếu hai đèn rời đã chiếu đủ ở cả hai chiều, chưa có lý do thay bằng một bộ phức tạp hơn.</p>
- <p>Đây là số đếm theo kịch bản, không phải xác suất ngoài thực tế. Đo trên mẫu ở cùng lối đi trước khi kết luận.</p>
- <p class="sources"><a href="https://www.mi.com/global/product/mi-motion-activated-night-light-2/">Xiaomi ↗</a><a href="https://www.bellman.com/en/product/care-products/bed-exit-sensor/">Bellman &amp; Symfon ↗</a><a href="https://www.ti.com/lit/ab/swra758/swra758.pdf">Texas Instruments ↗</a></p></div></section></main>
+<section class="editorial"><div><p class="label">7N / KIỂM CHỨNG</p><h2>Thử tiếp trên mẫu</h2></div><p>Đo ánh sáng trên sàn ở hai phía góc; đối chiếu thời điểm đèn, chuông và tin nhắn với từng tình huống. <a href="./bao-cao.html">Xem báo cáo theo thời gian dừng và tình trạng cảnh báo →</a></p></section></main>
 <footer class="wrap foot"><span>LỐI SÁNG · BẢN CHẠY THỬ</span><a href="#top">Về đầu trang ↑</a></footer>
 </body></html>
