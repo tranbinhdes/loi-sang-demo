@@ -10,7 +10,7 @@ function run(){
  for(const i of nums)x[i]=Number(el(i).value);
  for(const i of checks)x[i]=el(i).checked;
  const r=LoiSang.simulate(x);
- el("light").textContent=r.boost?"Sáng kịp":r.base?"Đủ sáng nền":"Chưa đủ sáng";
+ el("light").textContent=r.cue?"Dẫn lối cảnh báo":r.boost?"Sáng kịp":r.base?"Đủ sáng nền":"Chưa đủ sáng";
  el("bell").textContent=r.bell?"Chuông reo":"Không reo";
  el("message").textContent=r.received?"Đã nhận (giả lập)":r.requested?"Gửi không tới":"Không gửi";
  el("mode").textContent=!x.power?"Mất điện":!x.internal?"Mất liên lạc":!x.network?"Mất mạng":"Có điện · có mạng";
