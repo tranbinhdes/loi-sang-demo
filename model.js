@@ -11,10 +11,11 @@
  }
  function summary(){
    let total=0,pass=0;
-   for(const direction of [0,1]) for(const speed of [.35,.75,1.2]) for(const distance of [.5,1.2,2]) for(const pause of [0,5,10,30]) for(const delay of [.15,.5,1.2]) for(const overlap of [0,1]){
+   for(const speed of [.35,.75,1.2]) for(const distance of [.5,1.2,2]) for(const pause of [0,5,10,30]) for(const delay of [.15,.5,1.2]){
      ++total;if(simulate({power:true,internal:true,sensor:true,base:false,speed,distance,pause,delay}).lit)++pass;
    }
-   return {total,pass};
+   // Two direction labels and two sensor layouts share the same timing calculation.
+   return {total:total*4,pass:pass*4};
  }
  const api={HOLD,simulate,summary};
  if(typeof module!=="undefined")module.exports=api;else root.LoiSang=api;
