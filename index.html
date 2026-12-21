@@ -1,25 +1,53 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Mô phỏng tương tác bộ đèn Lối Sáng tại một góc khuất trong nhà.">
-<title>Lối Sáng — Mô phỏng góc rẽ</title><link rel="icon" href="./logo.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css?v=move5"><script defer src="./model.js"></script><script defer src="./app.js?v=move5"></script><link rel="stylesheet" href="./visual.css?v=studio1"></head>
+<title>Lối Sáng — Mô phỏng góc rẽ</title><link rel="icon" href="./logo.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css?v=scene6"><script defer src="./model.js"></script><script defer src="./app.js?v=scene6"></script><link rel="stylesheet" href="./visual.css?v=scene6"></head>
 <body><a class="skip" href="#play">Đến mô phỏng</a>
 <header class="bar wrap"><a class="logo" href="./"><img src="./logo.svg" alt="" width="32" height="32"> Lối Sáng</a><nav aria-label="Điều hướng chính"><a href="./#play" aria-current="page">Mô phỏng</a><a href="./tieu-chi.html">Tiêu chí</a><a href="./bao-cao.html">Báo cáo</a></nav></header>
 <main id="top" class="wrap"><section class="intro" id="solution"><div><p class="label">4N / GIẢI PHÁP</p><h1>Góc rẽ<br><em>có sáng kịp?</em></h1></div><div class="intro-aside"><p>Thử một lượt đi ban đêm. Đổi tốc độ, dừng ở góc hoặc ngắt kết nối để xem đèn, chuông và tin nhắn phản ứng ra sao.</p><small>Mô phỏng theo giả định. Không kết nối thiết bị thật và không gửi tin nhắn thật.</small></div></section>
 <section class="workbench" id="play" aria-label="Bàn thử">
  <div class="display" id="diagram" tabindex="-1"><div class="panel-head"><span class="label">5N / LỐI ĐI THỬ</span><span id="mode" class="flag">Nguồn điện sẵn sàng</span></div>
  <svg id="plan" viewBox="0 0 600 344" role="img" aria-labelledby="plan-title">
- <title id="plan-title">Lối đi từ giường qua góc khuất tới cửa nhà vệ sinh</title>
- <defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#26302f"/></pattern></defs>
- <rect width="600" height="344" fill="url(#grid)"/>
- <path d="M70 241H397V91H529" stroke="#293634" stroke-width="94" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
- <path id="walk-path" d="M70 241H397V91H529" fill="none" stroke="none"/><circle id="corner-light" cx="397" cy="241" r="39" fill="#edbd86" opacity="0"/><path id="beam" d="M70 241H397V91H529" stroke="#eab778" stroke-width="75" stroke-linecap="round" stroke-linejoin="round" opacity=".18" fill="none"/>
- <path d="M70 241H397V91H529" stroke="#a4ada4" opacity=".76" stroke-width="2" stroke-dasharray="5 9" fill="none"/>
- <path d="M117 292H445V141H531" fill="none" stroke="#84968e" stroke-width="2"/>
- <circle class="fixture" cx="133" cy="265" r="8"/><circle class="fixture" cx="419" cy="216" r="8"/><circle class="fixture" cx="491" cy="117" r="8"/>
- <circle id="person" cx="76" cy="241" r="12" stroke="#faf7ed" stroke-width="3" fill="#436863"/>
- <g fill="none" stroke="#9aaa9d" stroke-width="2"><rect x="45" y="106" width="64" height="40" rx="4"/><rect x="49" y="111" width="14" height="28" rx="3"/><path d="M68 109v33M358 184h22v-22"/></g><g fill="#e9e6d9" font-family="system-ui,sans-serif" font-size="18"><text x="48" y="174">Giường</text><text x="292" y="167">Góc khuất</text><text x="453" y="46">Nhà vệ sinh</text></g>
- </svg><div class="playback"><strong id="play-stage" role="status">Sẵn sàng</strong><button type="button" class="plain" id="replay" disabled>Chạy lại lượt trước ↻</button><progress hidden id="play-progress" value="0" max="1" aria-label="Tiến độ lượt chạy"></progress><div class="scrub-control"><label for="scrub">Di chuyển người trên hình</label><input id="scrub" type="range" min="0" max="1000" value="0" aria-describedby="scrub-hint"><small id="scrub-hint">Kéo thanh hoặc dùng phím mũi tên. Tại đoạn dừng, người đứng yên trong khi thời gian tiếp tục.</small></div><small id="play-time">Chọn kịch bản và chạy.</small></div>
- <p class="diagram-key">Chấm tròn di chuyển là người đi; dải sáng là lối đi. Vùng sáng ở góc biểu thị trạng thái đèn tại đó.</p><div class="status" id="results" aria-live="polite" aria-atomic="true">
+<title id="plan-title">Mặt bằng lối đi: từ giường qua góc đèn hai cánh tới cửa nhà vệ sinh</title>
+<defs>
+ <pattern id="hall-tile" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#4f5e53" stroke-width=".65" opacity=".55"/></pattern>
+ <pattern id="room-board" width="27" height="13" patternUnits="userSpaceOnUse"><path d="M27 0H0V13" fill="none" stroke="#667367" stroke-width=".7" opacity=".28"/></pattern>
+ <clipPath id="walk-mask"><path d="M39 206H365V60H553V123H430V275H39Z"/></clipPath>
+ <radialGradient id="pool"><stop stop-color="#ffe9b6" stop-opacity=".96"/><stop offset=".55" stop-color="#eeac52" stop-opacity=".56"/><stop offset="1" stop-color="#eeac52" stop-opacity="0"/></radialGradient>
+ <radialGradient id="alert-pool"><stop stop-color="#ffdda5"/><stop offset="1" stop-color="#ed9a43" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="600" height="344" fill="#141d1b"/>
+<path d="M24 48H218V207H24Z" fill="#25352f"/><path d="M24 48H218V207H24Z" fill="url(#room-board)"/>
+<path d="M449 42H579V158H449Z" fill="#273730"/><path d="M449 42H579V158H449Z" fill="url(#hall-tile)"/>
+<path d="M39 206H365V60H553V123H430V275H39Z" fill="#23362e"/>
+<path d="M39 206H365V60H553V123H430V275H39Z" fill="url(#hall-tile)"/>
+<g stroke="#080f0d" stroke-width="7" stroke-linejoin="round" fill="none"><path d="M24 207V48H218V206H365V60H449M449 60V42H579V158H449V123H430V275H39V248"/><path d="M24 207H43M110 206H215M449 43V65M449 116V155"/></g>
+<g stroke="#68776c" stroke-width="2.4" stroke-linejoin="round" fill="none"><path d="M24 207V48H218V206H365V60H449M449 60V42H579V158H449V123H430V275H39V248"/><path d="M24 207H43M110 206H215M449 43V65M449 116V155"/></g>
+<g fill="none" stroke="#acb6a6" stroke-width="1.5"><path d="M43 205V145A60 60 0 0 1 104 205M449 116H497A48 48 0 0 0 449 68"/><path d="M43 204H108M448 66V118" stroke-dasharray="3 3" opacity=".55"/></g>
+<g stroke="#9ba799" stroke-width="1.5"><rect x="66" y="66" width="117" height="73" rx="7" fill="#516659"/><rect x="73" y="73" width="28" height="26" rx="4" fill="#b2bca8"/><rect x="73" y="106" width="28" height="26" rx="4" fill="#b2bca8"/><rect x="109" y="72" width="66" height="61" rx="4" fill="#708677"/><path d="M117 73V132M130 73V132" opacity=".55"/><rect x="550" y="47" width="19" height="29" rx="3" fill="#afbbad"/><ellipse cx="559.5" cy="85" rx="9.5" ry="12" fill="#afbbad"/><ellipse cx="559.5" cy="85" rx="5" ry="7" fill="#63766a"/></g>
+<g clip-path="url(#walk-mask)">
+ <path id="beam" d="M70 241H397V91H529" stroke="#eab778" stroke-width="45" stroke-linecap="round" stroke-linejoin="round" opacity="0" fill="none"/>
+ <ellipse id="beam-left" cx="146" cy="245" rx="99" ry="35" fill="url(#pool)" opacity="0"/>
+ <g id="beam-corner" opacity="0"><ellipse cx="382" cy="243" rx="91" ry="35" fill="url(#pool)"/><ellipse cx="394" cy="223" rx="37" ry="77" fill="url(#pool)"/></g>
+ <ellipse id="beam-right" cx="455" cy="91" rx="96" ry="39" fill="url(#pool)" opacity="0"/>
+ <g id="cue-light" opacity="0"><ellipse cx="397" cy="241" rx="61" ry="62" fill="url(#alert-pool)"/><circle cx="397" cy="241" r="32" fill="none" stroke="#ffad9f" stroke-width="2.8" stroke-dasharray="5 4"/><path d="M418 198l12 19h-24z" fill="#ffd9cc" stroke="#712d27" stroke-width="1.5"/><path d="M418 204v5m0 3v1" stroke="#712d27" stroke-width="2" stroke-linecap="round"/></g>
+ <circle id="corner-light" cx="397" cy="241" r="38" fill="url(#pool)" opacity="0"/>
+</g>
+<path id="walk-path" d="M70 241H397V91H529" fill="none" stroke="none"/>
+<path d="M70 241H397V91H529" fill="none" stroke="#d9e1cd" stroke-width="1.5" stroke-dasharray="3 8" opacity=".52"/>
+<g stroke="#18201a" stroke-width="2" fill="#ffd995"><rect x="126" y="263" width="33" height="7" rx="3"/><path d="M395 266h27v-28h-6v22h-21z" stroke-linejoin="round"/><rect x="477" y="116" width="29" height="7" rx="3"/></g>
+<g fill="#ebeee3" font-family="system-ui,sans-serif" font-size="20" font-weight="650"><text x="50" y="167">Giường</text><text x="421" y="318">Góc rẽ</text><text x="448" y="31">Nhà vệ sinh</text></g>
+<path d="M423 298v-22l-9-9" fill="none" stroke="#c0c6b6" stroke-width="1.5"/>
+<circle id="person" cx="70" cy="241" r="1" fill="none" opacity="0"/>
+<g id="pause-marker" opacity="0"><circle cx="0" cy="0" r="17" fill="none" stroke="#d6f5fa" stroke-dasharray="3 4" stroke-width="2"/></g><g id="actor" transform="translate(70 241)" aria-hidden="true">
+ <ellipse cx="-1" cy="1" rx="17" ry="13" fill="#11201c" opacity=".75"/>
+ <path d="M-7-7H1Q7-7 7 0Q7 7 1 7H-7Z" fill="#52afa0" stroke="#e3f4eb" stroke-width="1.7"/>
+ <path d="M-8-5l-5-4m5 14l-5 4" fill="none" stroke="#d5e9df" stroke-width="3.5" stroke-linecap="round"/>
+ <circle cx="7" cy="0" r="5" fill="#f5d9b2" stroke="#233a32" stroke-width="1.4"/>
+ <path d="M14-4l5 4-5 4" fill="none" stroke="#c7f6eb" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</svg><div class="playback"><strong id="play-stage" role="status">Sẵn sàng</strong><button type="button" class="plain" id="replay" disabled>Chạy lại lượt trước ↻</button><progress hidden id="play-progress" value="0" max="1" aria-label="Tiến độ lượt chạy"></progress><div class="scrub-control"><label for="scrub">Di chuyển người trên hình</label><input id="scrub" type="range" min="0" max="1000" value="0" aria-describedby="scrub-hint"><small id="scrub-hint">Kéo thanh hoặc dùng phím mũi tên. Tại đoạn dừng, người đứng yên trong khi thời gian tiếp tục.</small></div><small id="play-time">Chọn kịch bản và chạy.</small></div>
+ <p class="diagram-key">Hình người đi theo lối nét đứt. Vệt sáng trên sàn cho biết đèn đang bật; vòng cảnh báo đánh dấu khu vực cần kiểm tra.</p><div class="status" id="results" aria-live="polite" aria-atomic="true">
  <div><span>01 · Đèn góc</span><strong id="light">Đang chờ</strong></div><div><span>02 · Chuông</span><strong id="bell">Đang chờ</strong></div><div><span>03 · Tin nhắn</span><strong id="message">Đang chờ</strong></div>
  </div><p id="detail" class="detail">Chọn một kịch bản hoặc tự chỉnh thông số.</p></div>
  <div class="controls"><div class="panel-head"><span class="label">5N / ĐIỀU KIỆN</span><button type="button" id="reset" class="plain">Đặt lại</button></div>

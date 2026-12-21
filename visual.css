@@ -11,14 +11,12 @@ body{font-size:16px;line-height:1.55}
 .intro{padding:3.2rem 0 2rem;align-items:end}
 .intro h1,.report h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(3rem,7.1vw,6.8rem);font-weight:700;line-height:1.02;letter-spacing:-.065em}
 .intro-aside p,.deck{max-width:44ch}
-.steps{border-color:var(--line)}
-.steps a{font-weight:650;min-height:44px}
 .workbench{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);border-radius:6px;overflow:clip}
 .display{color-scheme:dark;--fg:#f8f5eb;--muted:#d7ddd5;--line:var(--stage-line);--accent:var(--lamp);--soft:#c1d2c6;background:var(--stage);color:var(--fg)}
 .controls{background:var(--panel)}
 .display,.controls{padding:clamp(1rem,2vw,1.65rem)}
 #plan{max-height:none;border:1px solid #41534c;border-radius:3px;background:#192120}
-#plan text{font-size:21px;font-weight:600}
+
 .playback{padding:.75rem 0;border-top:1px solid var(--line)}
 .playback small{font-size:.86rem}
 .playback progress{height:.75rem}
@@ -48,3 +46,5 @@ select{background:#fffdf7;border:1px solid #63766a;border-radius:3px;min-height:
 @media print{.display{print-color-adjust:exact}}
 
 .formula{background:#ece9dc}.bar nav a[aria-current="page"]{text-decoration:none}.diagram-key{font-size:.86rem}.display .plain:focus-visible{outline-color:var(--lamp)}
+
+#plan{border-color:#435469;border-radius:.7rem;margin-bottom:.7rem}.display .diagram-key{padding:.1rem 0 .4rem;margin-top:.25rem}.display .status{margin-top:.5rem}

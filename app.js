@@ -32,6 +32,32 @@ function renderResult(x,r){
 }
 let runNumber=0, movement=0, lastRun=null, scene=null;
 const scrub=el("scrub");
+const route=el("walk-path"), routeLength=route.getTotalLength();
+const marker=el("person"), actor=el("actor");
+const cornerBeam=el("beam-corner")||el("beam"), alarm=el("cue-light")||el("corner-light");
+const approachBeams=[el("beam-left"),el("beam-right")], pauseMarker=el("pause-marker");
+const cornerDistance=327;
+function pose(distance, back){
+ const point=route.getPointAtLength(distance);
+ const a=route.getPointAtLength(Math.max(0,distance-.5));
+ const b=route.getPointAtLength(Math.min(routeLength,distance+.5));
+ const heading=Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI+(back?180:0);
+ if(actor)actor.setAttribute("transform","translate("+point.x+" "+point.y+") rotate("+heading+")");
+ marker.setAttribute("cx",point.x);marker.setAttribute("cy",point.y);
+ return point;
+}
+function sceneLights(model, distance=0){
+ cornerBeam.style.opacity=model.boost?"1":model.base?".38":"0";
+ alarm.style.opacity=model.cue?"1":"0";
+ approachBeams.forEach((beam,i)=>{
+  if(beam)beam.style.opacity=model.base&&(i===0?distance<cornerDistance:distance>cornerDistance+150)?".45":"0";
+ });
+}
+function showPause(point){
+ if(!pauseMarker)return;
+ pauseMarker.style.opacity=point?"1":"0";
+ if(point)pauseMarker.setAttribute("transform","translate("+point.x+" "+point.y+")");
+}
 function showRunLabel(status){
  const pending=lastRun&&JSON.stringify(lastRun)!==JSON.stringify(readControls());
  el("run-label").textContent=status+(pending?" · Thay đổi áp dụng khi bấm Chạy mô phỏng.":"");
@@ -42,7 +68,7 @@ function prepare(x){
  const id=++runNumber, result=LoiSang.simulate(x);
  const back=x.dir==="back", reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
  const travel=x.distance/x.speed, approach=1900, pause=x.pause?2600:0, exit=1600, total=approach+pause+exit;
- const route=el("walk-path"), length=route.getTotalLength(), bend=back?(length-327)/length:327/length;
+ const bend=back?(routeLength-cornerDistance)/routeLength:cornerDistance/routeLength;
  const stage=el("play-stage"), time=el("play-time"), bar=el("play-progress");
  let last="",rendered=false;
  function paint(e){
@@ -58,16 +84,15 @@ function prepare(x){
    else pendingResult();
   }
   const model=LoiSang.simulate({...x,pause:t-travel,incident:arrived?x.incident:"none"});
-  const point=route.getPointAtLength(length*(back?1-p:p));
-  el("person").setAttribute("cx",point.x);el("person").setAttribute("cy",point.y);
+  const distance=routeLength*(back?1-p:p);
+  const point=pose(distance,back);
+  showPause(label==="Dừng trước góc"?point:null);
 
   time.textContent=format.format(t)+" giây giả lập · "+((model.boost?"Tăng sáng":model.base?"Sáng nền":"Góc tối")+(model.cue?" · Chỉ vùng cảnh báo":""));
   bar.value=e/total;
   scrub.value=Math.round(1000*e/total);
   scrub.setAttribute("aria-valuetext",label+" · "+format.format(t)+" giây giả lập");
-  el("beam").setAttribute("opacity",model.boost?".55":model.base?".22":".035");
-  el("beam").setAttribute("stroke","#eab778");
-  el("corner-light").style.opacity=model.cue?"1":model.boost?".82":model.base?".3":"0";
+  sceneLights(model,distance);
   if(label!==last){stage.textContent=label;last=label;}
  }
  return {id,total,reduced,paint};
@@ -98,16 +123,16 @@ function play(x){
 }
 function setState(key){
  stop(); scene=null; scrub.value=0; scrub.setAttribute("aria-valuetext","Bắt đầu");
- el("play-stage").textContent="Sẵn sàng"; el("play-time").textContent="Chọn kịch bản và chạy."; el("play-progress").value=0; el("corner-light").style.opacity=0;
+ el("play-stage").textContent="Sẵn sàng"; el("play-time").textContent="Chọn kịch bản và chạy."; el("play-progress").value=0;
  const x={...defaults,...(presets[key]||{})};
  for(const k of ["dir","incident",...nums])el(k).value=String(x[k]);
  for(const k of checks)el(k).checked=x[k];
  document.querySelectorAll("[data-preset]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.preset===key)));
  for(const id of outcomeIds)el(id).textContent="Chờ chạy";
  el("detail").textContent="Bấm Chạy mô phỏng để xem kết quả.";
- el("beam").setAttribute("opacity",".035");
- el("person").setAttribute("cx","70");
- el("person").setAttribute("cy","241");
+ sceneLights({});
+ showPause(null);
+ pose(0,false);
  showRunLabel("Sẵn sàng chạy");
 }
 el("controls").addEventListener("submit",e=>{e.preventDefault();play(readControls())});
