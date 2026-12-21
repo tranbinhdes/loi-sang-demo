@@ -30,13 +30,13 @@ function renderResult(x,r){
  if(x.power&&x.incident==="false")note+=" Đây là ca ép báo nhầm.";
  el("detail").textContent=note;
 }
-let runNumber=0, movement=0, lastRun=null;
+let runNumber=0, movement=0, lastRun=null, scene=null;
+const scrub=el("scrub");
 function showRunLabel(status){
  const pending=lastRun&&JSON.stringify(lastRun)!==JSON.stringify(readControls());
  el("run-label").textContent=status+(pending?" · Thay đổi áp dụng khi bấm Chạy mô phỏng.":"");
 }
-function play(x){
- cancelAnimationFrame(movement);
+function prepare(x){
  lastRun=Object.freeze(x);
  el("replay").disabled=false;
  const id=++runNumber, result=LoiSang.simulate(x);
@@ -44,41 +44,61 @@ function play(x){
  const travel=x.distance/x.speed, approach=1900, pause=x.pause?2600:0, exit=1600, total=approach+pause+exit;
  const route=el("walk-path"), length=route.getTotalLength(), bend=back?(length-327)/length:327/length;
  const stage=el("play-stage"), time=el("play-time"), bar=el("play-progress");
- el("diagram").focus({preventScroll:true});
- el("diagram").scrollIntoView({block:"start",behavior:reduced?"instant":"smooth"});
- let start,last="",rendered=false;
- function frame(now){
-  start??=now;
-  const e=reduced?total:Math.min(total,Math.max(0,now-start)), a=Math.min(1,e/approach), arrived=e>=approach+pause;
+ let last="",rendered=false;
+ function paint(e){
+  const a=Math.min(1,e/approach), arrived=e>=approach+pause;
   let t, p, label;
   if(e<approach*.75){t=a*travel;p=a*bend;label="Tiến tới góc";}
   else if(e<approach*.75+pause){t=.75*travel+(e-approach*.75)/pause*x.pause;p=.75*bend;label="Dừng trước góc";}
   else if(!arrived){const q=(e-pause)/approach;t=q*travel+x.pause;p=q*bend;label="Đi tiếp tới góc";}
   else{const q=(e-approach-pause)/exit;t=travel+x.pause+q*2;p=bend+q*(1-bend);label=q===1?"Kết thúc lượt "+id:"Qua góc";}
-  if(arrived&&!rendered){rendered=true;renderResult(x,result);}
-  {
-   const model=LoiSang.simulate({...x,pause:t-travel,incident:arrived?x.incident:"none"});
-   const point=route.getPointAtLength(length*(back?1-p:p));
-   el("person").setAttribute("cx",point.x);el("person").setAttribute("cy",point.y);
+  if(arrived!==rendered){
+   rendered=arrived;
+   if(arrived)renderResult(x,result);
+   else pendingResult();
+  }
+  const model=LoiSang.simulate({...x,pause:t-travel,incident:arrived?x.incident:"none"});
+  const point=route.getPointAtLength(length*(back?1-p:p));
+  el("person").setAttribute("cx",point.x);el("person").setAttribute("cy",point.y);
 
   time.textContent=format.format(t)+" giây giả lập · "+((model.boost?"Tăng sáng":model.base?"Sáng nền":"Góc tối")+(model.cue?" · Chỉ vùng cảnh báo":""));
   bar.value=e/total;
+  scrub.value=Math.round(1000*e/total);
+  scrub.setAttribute("aria-valuetext",label+" · "+format.format(t)+" giây giả lập");
   el("beam").setAttribute("opacity",model.boost?".55":model.base?".22":".035");
   el("beam").setAttribute("stroke","#eab778");
   el("corner-light").style.opacity=model.cue?"1":model.boost?".82":model.base?".3":"0";
-  }
   if(label!==last){stage.textContent=label;last=label;}
-  if(e<total)movement=requestAnimationFrame(frame);
-  else {movement=0; showRunLabel("Lượt "+id+" · Đã hoàn tất");}
  }
- showRunLabel("Lượt "+id+" · Đang chạy");
+ return {id,total,reduced,paint};
+}
+function pendingResult(){
  el("detail").textContent="Kết quả hiện khi tới góc.";
  for(const key of outcomeIds)el(key).textContent="Chờ tới góc";
- frame(performance.now());
+}
+function stop(){
+ cancelAnimationFrame(movement);
+ movement=0;
+}
+function play(x){
+ stop();
+ const current=scene=prepare(x);
+ el("diagram").focus({preventScroll:true});
+ el("diagram").scrollIntoView({block:"start",behavior:current.reduced?"instant":"smooth"});
+ showRunLabel("Lượt "+current.id+" · Đang chạy");
+ pendingResult();
+ const start=performance.now();
+ function frame(now){
+  const e=current.reduced?current.total:Math.min(current.total,Math.max(0,now-start));
+  current.paint(e);
+  if(e<current.total)movement=requestAnimationFrame(frame);
+  else {stop();showRunLabel("Lượt "+current.id+" · Đã hoàn tất");}
+ }
+ frame(start);
 }
 function setState(key){
- cancelAnimationFrame(movement); el("play-stage").textContent="Sẵn sàng"; el("play-time").textContent="Chọn kịch bản và chạy."; el("play-progress").value=0; el("corner-light").style.opacity=0;
- movement=0;
+ stop(); scene=null; scrub.value=0; scrub.setAttribute("aria-valuetext","Bắt đầu");
+ el("play-stage").textContent="Sẵn sàng"; el("play-time").textContent="Chọn kịch bản và chạy."; el("play-progress").value=0; el("corner-light").style.opacity=0;
  const x={...defaults,...(presets[key]||{})};
  for(const k of ["dir","incident",...nums])el(k).value=String(x[k]);
  for(const k of checks)el(k).checked=x[k];
@@ -93,6 +113,7 @@ function setState(key){
 el("controls").addEventListener("submit",e=>{e.preventDefault();play(readControls())});
 el("controls").addEventListener("change",()=>{
  document.querySelectorAll("[data-preset]").forEach(b=>b.setAttribute("aria-pressed","false"));
+ if(!movement)scene=null;
  showRunLabel(movement?"Lượt "+runNumber+" · Đang chạy":"Sẵn sàng chạy");
 });
 document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>setState(b.dataset.preset)));
@@ -101,3 +122,10 @@ el("replay").disabled=true;
 el("replay").textContent="Chạy lại lượt trước";
 el("replay").addEventListener("click",()=>{if(lastRun)play(lastRun)});
 setState("normal");
+scrub.addEventListener("input",()=>{
+ const fraction=Number(scrub.value)/1000;
+ stop();
+ if(!scene){scene=prepare(readControls());pendingResult();}
+ scene.paint(fraction*scene.total);
+ showRunLabel("Lượt "+scene.id+" · Đang xem theo thanh thời gian");
+});
