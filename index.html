@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Mô phỏng tương tác bộ đèn Lối Sáng tại một góc khuất trong nhà.">
-<title>Lối Sáng — Mô phỏng góc rẽ</title><link rel="icon" href="./logo.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css"><script defer src="./model.js"></script><script defer src="./app.js"></script></head>
+<title>Lối Sáng — Mô phỏng góc rẽ</title><link rel="icon" href="./logo.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css"><script defer src="./model.js"></script><script defer src="./app.js?v=run2"></script></head>
 <body><a class="skip" href="#play">Đến mô phỏng</a>
 <header class="bar wrap"><a class="logo" href="#top"><img src="./logo.svg" alt="" width="32" height="32"> Lối Sáng</a><nav aria-label="Điều hướng"><a aria-current="page" href="#play">Mô phỏng</a><a href="#criteria">Tiêu chí</a><a href="./bao-cao.html">Báo cáo</a></nav></header>
 <main id="top" class="wrap"><section class="intro" id="solution"><div><p class="label">4N / GIẢI PHÁP</p><h1>Góc rẽ<br><em>có sáng kịp?</em></h1></div><div class="intro-aside"><p>Thử một lượt đi ban đêm. Đổi tốc độ, dừng ở góc hoặc ngắt kết nối để xem đèn, chuông và tin nhắn phản ứng ra sao.</p><small>Mô phỏng theo giả định. Không kết nối thiết bị thật và không gửi tin nhắn thật.</small></div></section>
 <nav class="steps" aria-label="Các bước chạy thử"><a href="#solution"><b>4N</b> Giải pháp</a><a href="#play"><b>5N</b> Kịch bản</a><a href="#criteria"><b>6N</b> Cách chấm</a><a href="./bao-cao.html#kiem-chung"><b>7N</b> Kiểm chứng</a></nav><section class="workbench" id="play" aria-label="Bàn thử">
  <div class="display"><div class="panel-head"><span class="label">5N / LỐI ĐI THỬ</span><span id="mode" class="flag">Nguồn điện sẵn sàng</span></div>
  <svg id="plan" viewBox="0 0 600 344" role="img" aria-labelledby="plan-title">
- <title id="plan-title">Lối đi từ giường qua góc khuất tới cửa nhà vệ sinh</title><link rel="icon" href="./logo.svg" type="image/svg+xml">
+ <title id="plan-title">Lối đi từ giường qua góc khuất tới cửa nhà vệ sinh</title>
  <defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#26302f"/></pattern></defs>
  <rect width="600" height="344" fill="url(#grid)"/>
  <path d="M70 241H397V91H529" stroke="#293634" stroke-width="94" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
@@ -33,7 +33,7 @@
  <label>Độ trễ bật đèn<select id="delay"><option value=".15">0,15 giây</option><option value=".5" selected>0,50 giây</option><option value="1.2">1,20 giây</option></select></label>
  <label>Tình huống radar<select id="incident"><option value="none">Không có cảnh báo</option><option value="inside">Nghi té trong vùng quét</option><option value="outside">Tình huống ngoài vùng quét</option><option value="false">Ép một ca báo nhầm</option><option value="miss">Ép một ca bỏ sót</option></select></label>
  </div><fieldset><legend>Trạng thái hệ thống</legend><div class="checks"><label><input id="power" type="checkbox" checked> Có điện</label><label><input id="internal" type="checkbox" checked> Liên lạc nội bộ</label><label><input id="network" type="checkbox" checked> Có mạng</label><label><input id="sensor" type="checkbox" checked> Cảm biến nhận đúng</label><label><input id="base" type="checkbox"> Sáng nền đủ</label><label><input id="delivery" type="checkbox" checked> Kênh giao tin hoạt động</label></div></fieldset>
- <button type="submit" class="run">Chạy mô phỏng <span aria-hidden="true">→</span></button></form>
+ <button type="submit" class="run">Chạy mô phỏng <span aria-hidden="true">→</span></button><p id="run-label" class="detail" role="status">Sẵn sàng chạy</p><a href="#results">Xem đèn, chuông và tin nhắn ↑</a></form>
  </div>
 </section>
 <section class="editorial" id="criteria"><div><p class="label">6N / CÁCH CHẤM</p><h2>Tiêu chí mô phỏng</h2></div><div class="ledger">

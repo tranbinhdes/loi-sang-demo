@@ -30,14 +30,31 @@ function run(){
  if(x.power&&x.incident==="false")note+=" Đây là ca ép báo nhầm.";
  el("detail").textContent=note;
 }
+let lượt=0, movement;
+function play(){
+ const id=++lượt;
+ const back=el("dir").value==="back";
+ const person=el("person");
+ movement?.cancel();
+ run();
+ const title=el("run-label");
+ title.textContent="Lượt "+id+" · Đang tới góc…";
+ const finish=()=>{if(id===lượt)title.textContent="Lượt "+id+" · Đã tới góc";};
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches||!person.animate){finish();return;}
+ const path=back?[{transform:"translate(126px,-117px)"},{transform:"translate(0px,-117px)",offset:.55},{transform:"translate(0px,0px)"}]:[{transform:"translate(-289px,0px)"},{transform:"translate(0px,0px)"}];
+ movement=person.animate(path,{duration:900,easing:"ease-in-out"});
+ movement.onfinish=finish;
+}
 function setState(key){
+ movement?.cancel();
+ el("run-label").textContent="Sẵn sàng chạy";
  const x={...defaults,...(presets[key]||{})};
  for(const k of ["dir","incident",...nums])el(k).value=String(x[k]);
  for(const k of checks)el(k).checked=x[k];
  document.querySelectorAll("[data-preset]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.preset===key)));
  run();
 }
-el("controls").addEventListener("submit",e=>{e.preventDefault();run()});
+el("controls").addEventListener("submit",e=>{e.preventDefault();play()});
 el("controls").addEventListener("change",()=>document.querySelectorAll("[data-preset]").forEach(b=>b.setAttribute("aria-pressed","false")));
 document.querySelectorAll("[data-preset]").forEach(b=>b.addEventListener("click",()=>setState(b.dataset.preset)));
 el("reset").addEventListener("click",()=>setState("normal"));
