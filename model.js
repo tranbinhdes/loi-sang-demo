@@ -5,7 +5,8 @@
    const arrival=x.distance/x.speed+x.pause;
    const boost=x.power&&x.internal&&x.sensor&&arrival>=x.delay&&arrival<=x.delay+HOLD;
    const base=x.power&&x.base;
-   const trigger=x.power&&(x.incident==="inside"||x.incident==="false");
+   const radarAvailable=x.power&&x.radarInstalled!==false&&x.radarPower!==false;
+   const trigger=radarAvailable&&(x.incident==="inside"||x.incident==="false");
    const bell=trigger&&x.internal;
    return {arrival,boost,base,lit:boost||base,bell,cue:bell,requested:bell&&x.network,received:bell&&x.network&&x.delivery};
  }

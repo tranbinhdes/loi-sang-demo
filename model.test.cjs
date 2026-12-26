@@ -30,6 +30,12 @@ assert.equal(s({network:false,incident:"inside",pause:60}).cue,true);
 assert.equal(s({incident:"inside",delivery:false}).requested,true);
 assert.equal(s({sensor:false,incident:"inside"}).bell,true);
 
+// Optional independently powered radar: older callers omit both flags and retain prior results.
+assert.equal(s({incident:"inside",radarInstalled:false}).bell,false);
+assert.equal(s({incident:"false",radarPower:false}).bell,false);
+assert.equal(s({incident:"inside",radarInstalled:true,radarPower:true}).received,true);
+assert.equal(s({incident:"inside",radarInstalled:false}).lit,true);
+
 // Counts from the original lighting CSV, checking only the 45-second model.
 const pauses = [0,5,10,30,60,120], counts = [92,108,108,108,0,0];
 for (const [i,pause] of pauses.entries()) {
