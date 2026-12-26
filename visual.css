@@ -7,9 +7,9 @@ body{font-size:16px;line-height:1.55}
 .bar nav a{display:flex;min-height:44px;align-items:center;padding:0 .85rem;border-bottom:2px solid transparent;font-weight:700;white-space:nowrap}
 .bar nav a:hover{border-color:var(--line)}
 .bar nav a[aria-current=page]{border-color:var(--accent);color:var(--accent);background:#ede3d2}
-.logo{letter-spacing:-.045em}
+.logo{letter-spacing:normal}
 .intro{padding:3.2rem 0 2rem;align-items:end}
-.intro h1,.report h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(3rem,7.1vw,6.8rem);font-weight:700;line-height:1.02;letter-spacing:-.065em}
+.intro h1,.report h1{font-family:"Segoe UI",Arial,"Noto Sans",sans-serif;font-size:clamp(2.85rem,6.6vw,6.2rem);font-weight:700;line-height:1.12;letter-spacing:normal}
 .intro-aside p,.deck{max-width:44ch}
 .workbench{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);border-radius:6px;overflow:clip}
 .display{color-scheme:dark;--fg:#f8f5eb;--muted:#d7ddd5;--line:var(--stage-line);--accent:var(--lamp);--soft:#c1d2c6;background:var(--stage);color:var(--fg)}
@@ -49,8 +49,11 @@ select{background:#fffdf7;border:1px solid #63766a;border-radius:3px;min-height:
 
 #plan{border-color:#435469;border-radius:.7rem;margin-bottom:.7rem}.display .diagram-key{padding:.1rem 0 .4rem;margin-top:.25rem}.display .status{margin-top:.5rem}
 
-.overview{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(1.1rem,4vw,3.5rem);border-block:1px solid var(--line);padding:clamp(1rem,3vw,2rem) 0;margin-bottom:1.45rem}.overview h2{font:700 clamp(1.6rem,3.6vw,2.65rem)/1.08 Georgia,serif;letter-spacing:-.035em;margin:.5rem 0}.overview p{max-width:60ch}.overview dl{margin:0}.overview dl div{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:.75rem;border-bottom:1px solid var(--line);padding:.55rem 0}.overview dt{font-weight:750}.overview dd{margin:0}.overview-try{margin:.85rem 0 0}.overview-try a{color:var(--accent);font-weight:700;white-space:nowrap}@media(max-width:650px){.overview{grid-template-columns:minmax(0,1fr);gap:.4rem}.overview dl div{grid-template-columns:1fr;gap:.16rem}}
+.overview{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(1.1rem,4vw,3.5rem);border-block:1px solid var(--line);padding:clamp(1rem,3vw,2rem) 0;margin-bottom:1.45rem}.overview h2{font:700 clamp(1.6rem,3.6vw,2.65rem)/1.2 "Segoe UI",Arial,"Noto Sans",sans-serif;letter-spacing:normal;text-wrap:balance;margin:.5rem 0}.overview p{max-width:60ch}.overview dl{margin:0}.overview dl div{display:grid;grid-template-columns:8rem minmax(0,1fr);gap:.75rem;border-bottom:1px solid var(--line);padding:.55rem 0}.overview dt{font-weight:750}.overview dd{margin:0}.overview-try{margin:.85rem 0 0}.overview-try a{color:var(--accent);font-weight:700;white-space:nowrap}@media(max-width:650px){.overview{grid-template-columns:minmax(0,1fr);gap:.4rem}.overview dl div{grid-template-columns:1fr;gap:.16rem}}
 
 .stage-run{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem 1rem;align-items:center;margin:.8rem 0}.stage-run .run{grid-column:1/-1}.stage-run .detail{margin:0;min-height:1.4em}.stage-run a{font-size:.85rem}.scrub-marks{display:flex;justify-content:space-between;color:var(--muted);font-size:.74rem;margin-top:-.35rem}.conditions-note{margin:0 0 .6rem}#settings{scroll-margin-top:1rem}@media(max-width:450px){.stage-run{grid-template-columns:minmax(0,1fr)}}
 
 .live-states{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;margin:.5rem 0;color:#d7e4dc;font-size:.78rem}.live-states>span{padding:.4rem .5rem;background:#23342e;border:1px solid #43564c;border-radius:3px;min-height:3em}.live-states b{display:block;color:#a8e5d8;font-size:.73rem}.live-states span span{display:block}.arrival-heading{font-size:.8rem;font-weight:700;margin:.5rem 0 0;color:#d7ddd5}@media(max-width:480px){.live-states{grid-template-columns:1fr}.live-states>span{min-height:auto}.live-states b{display:inline;margin-right:.4em}.live-states span span{display:inline}}
+
+/* Vietnamese-capable local heading font; keep diacritic clearance at all sizes. */
+.editorial h2,.report h2{font-family:"Segoe UI",Arial,"Noto Sans",sans-serif;line-height:1.2;letter-spacing:normal}
